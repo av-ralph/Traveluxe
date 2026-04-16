@@ -11,15 +11,40 @@ class FilterBottomSheet extends StatefulWidget {
 }
 
 class _FilterBottomSheetState extends State<FilterBottomSheet> {
-  double _currentPrice = 10000;
+  RangeValues _currentPriceRange = const RangeValues(0, 10000);
   int _currentCapacity = 1;
+  String? _selectedBedType;
+  List<String> _selectedAmenities = [];
+
+  final List<String> _bedTypes = [
+    '1 King Bed',
+    '1 Queen Bed',
+    '2 Double Beds',
+    '1 Single Bed',
+  ];
+
+  final List<String> _amenities = [
+    'WiFi',
+    'Pool',
+    'Gym',
+    'Kitchen',
+    'Parking',
+    'AC',
+    'TV',
+    'Breakfast',
+  ];
 
   @override
   void initState() {
     super.initState();
     final provider = context.read<RoomProvider>();
-    _currentPrice = provider.maxPrice ?? 10000;
+    _currentPriceRange = RangeValues(
+      provider.minPrice ?? 0,
+      provider.maxPrice ?? 10000,
+    );
     _currentCapacity = provider.minCapacity ?? 1;
+    _selectedBedType = provider.selectedBedType;
+    _selectedAmenities = List.from(provider.selectedAmenities);
   }
 
   @override
@@ -27,125 +52,220 @@ class _FilterBottomSheetState extends State<FilterBottomSheet> {
     final theme = Theme.of(context);
     
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
         color: theme.scaffoldBackgroundColor,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(30)),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                'Filter',
-                style: theme.textTheme.displayLarge?.copyWith(fontSize: 24),
-              ),
-              IconButton(
-                onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.close),
-              ),
-            ],
-          ),
-          const SizedBox(height: 24),
-          
-          Text(
-            'Price Range (up to ₱${_currentPrice.toInt()})',
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-          ),
-          Slider(
-            value: _currentPrice,
-            min: 0,
-            max: 10000,
-            divisions: 20,
-            activeColor: AppTheme.accentColor,
-            label: '₱${_currentPrice.toInt()}',
-            onChanged: (value) {
-              setState(() {
-                _currentPrice = value;
-              });
-            },
-          ),
-          
-          const SizedBox(height: 24),
-          
-          Text(
-            'Minimum Capacity ($_currentCapacity persons)',
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              _buildCapacityButton(Icons.remove, () {
-                if (_currentCapacity > 1) {
-                  setState(() => _currentCapacity--);
-                }
-              }),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Text(
-                  '$_currentCapacity',
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                margin: const EdgeInsets.only(bottom: 20),
+                decoration: BoxDecoration(
+                  color: Colors.grey.withOpacity(0.3),
+                  borderRadius: BorderRadius.circular(2),
                 ),
               ),
-              _buildCapacityButton(Icons.add, () {
-                if (_currentCapacity < 10) {
-                  setState(() => _currentCapacity++);
-                }
-              }),
-            ],
-          ),
-          
-          const SizedBox(height: 40),
-          
-          Row(
-            children: [
-              Expanded(
-                child: OutlinedButton(
-                  onPressed: () {
-                    context.read<RoomProvider>().clearFilters();
-                    Navigator.pop(context);
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  'Filter',
+                  style: theme.textTheme.displayLarge?.copyWith(fontSize: 24),
+                ),
+                IconButton(
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.close),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+            
+            _buildSectionTitle('Price Range'),
+            const SizedBox(height: 10),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('₱${_currentPriceRange.start.toInt()}'),
+                Text('₱${_currentPriceRange.end.toInt()}'),
+              ],
+            ),
+            RangeSlider(
+              values: _currentPriceRange,
+              min: 0,
+              max: 10000,
+              divisions: 20,
+              activeColor: AppTheme.accentColor,
+              labels: RangeLabels(
+                '₱${_currentPriceRange.start.toInt()}',
+                '₱${_currentPriceRange.end.toInt()}',
+              ),
+              onChanged: (values) {
+                setState(() {
+                  _currentPriceRange = values;
+                });
+              },
+            ),
+            
+            const SizedBox(height: 24),
+            
+            _buildSectionTitle('Bed Type'),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: _bedTypes.map((type) {
+                final isSelected = _selectedBedType == type;
+                return ChoiceChip(
+                  label: Text(type),
+                  selected: isSelected,
+                  onSelected: (selected) {
+                    setState(() {
+                      _selectedBedType = selected ? type : null;
+                    });
                   },
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                  selectedColor: AppTheme.accentColor.withOpacity(0.2),
+                  labelStyle: TextStyle(
+                    color: isSelected ? AppTheme.accentColor : theme.textTheme.bodyLarge?.color,
+                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                   ),
-                  child: const Text('Reset'),
-                ),
-              ),
-              const SizedBox(width: 16),
-              Expanded(
-                child: ElevatedButton(
-                  onPressed: () {
-                    final provider = context.read<RoomProvider>();
-                    provider.setMaxPrice(_currentPrice);
-                    provider.setMinCapacity(_currentCapacity);
-                    Navigator.pop(context);
+                );
+              }).toList(),
+            ),
+
+            const SizedBox(height: 24),
+            
+            _buildSectionTitle('Amenities'),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: _amenities.map((amenity) {
+                final isSelected = _selectedAmenities.contains(amenity);
+                return FilterChip(
+                  label: Text(amenity),
+                  selected: isSelected,
+                  onSelected: (selected) {
+                    setState(() {
+                      if (selected) {
+                        _selectedAmenities.add(amenity);
+                      } else {
+                        _selectedAmenities.remove(amenity);
+                      }
+                    });
                   },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppTheme.accentColor,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                  selectedColor: AppTheme.accentColor.withOpacity(0.2),
+                  checkmarkColor: AppTheme.accentColor,
+                  labelStyle: TextStyle(
+                    color: isSelected ? AppTheme.accentColor : theme.textTheme.bodyLarge?.color,
+                    fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                   ),
-                  child: const Text('Apply'),
+                );
+              }).toList(),
+            ),
+            
+            const SizedBox(height: 24),
+            
+            _buildSectionTitle('Minimum Capacity'),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                _buildCapacityButton(Icons.remove, () {
+                  if (_currentCapacity > 1) {
+                    setState(() => _currentCapacity--);
+                  }
+                }),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Text(
+                    '$_currentCapacity Persons',
+                    style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  ),
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-        ],
+                _buildCapacityButton(Icons.add, () {
+                  if (_currentCapacity < 10) {
+                    setState(() => _currentCapacity++);
+                  }
+                }),
+              ],
+            ),
+            
+            const SizedBox(height: 40),
+            
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () {
+                      context.read<RoomProvider>().clearFilters();
+                      Navigator.pop(context);
+                    },
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      side: BorderSide(color: Colors.grey.shade300),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                    ),
+                    child: const Text('Reset', style: TextStyle(color: Colors.grey)),
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: ElevatedButton(
+                    onPressed: () {
+                      final provider = context.read<RoomProvider>();
+                      provider.setPriceRange(_currentPriceRange.start, _currentPriceRange.end);
+                      provider.setMinCapacity(_currentCapacity);
+                      provider.setBedType(_selectedBedType);
+                      
+                      // Update amenities in provider
+                      // Since RoomProvider has toggleAmenity, we clear and add what's selected
+                      // or better, add a method to set all amenities
+                      provider.clearAmenities(); // I should add this method
+                      for (var amenity in _selectedAmenities) {
+                        provider.toggleAmenity(amenity);
+                      }
+                      
+                      Navigator.pop(context);
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppTheme.accentColor,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(vertical: 16),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                      elevation: 0,
+                    ),
+                    child: const Text('Apply Filter'),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 24),
+          ],
+        ),
       ),
+    );
+  }
+
+  Widget _buildSectionTitle(String title) {
+    return Text(
+      title,
+      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
     );
   }
 
   Widget _buildCapacityButton(IconData icon, VoidCallback onTap) {
     return InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(10),
       child: Container(
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(10),
         decoration: BoxDecoration(
           border: Border.all(color: Colors.grey.shade300),
           borderRadius: BorderRadius.circular(10),

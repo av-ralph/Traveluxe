@@ -5,6 +5,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:intl/intl.dart';
 import 'booking_status_chip.dart';
 import '../presentations/booking_details_screen.dart';
+import 'package:hotel_booking/theme/app_theme.dart';
 
 class BookingCard extends StatelessWidget {
   final Booking booking;
@@ -13,6 +14,7 @@ class BookingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return GestureDetector(
       onTap: () => Navigator.push(
         context,
@@ -21,7 +23,7 @@ class BookingCard extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(bottom: 20),
         decoration: BoxDecoration(
-          color: Colors.white,
+          color: theme.cardColor,
           borderRadius: BorderRadius.circular(24),
           boxShadow: [
             BoxShadow(
@@ -45,11 +47,11 @@ class BookingCard extends StatelessWidget {
                       height: 160,
                       width: double.infinity,
                       fit: BoxFit.cover,
-                      placeholder: (context, url) => Container(color: Colors.grey[100]),
+                      placeholder: (context, url) => Container(color: theme.dividerColor.withOpacity(0.1)),
                       errorWidget: (context, url, error) => Container(
                         height: 160,
-                        color: Colors.grey[200],
-                        child: const Icon(Icons.hotel, color: Colors.grey),
+                        color: theme.dividerColor.withOpacity(0.1),
+                        child: Icon(Icons.hotel, color: theme.brightness == Brightness.dark ? Colors.white24 : Colors.grey),
                       ),
                     ),
                   ),
@@ -67,16 +69,27 @@ class BookingCard extends StatelessWidget {
                   children: [
                     Text(
                       booking.room?.name ?? 'Luxury Room',
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold, 
+                        fontSize: 18,
+                        color: theme.textTheme.displayLarge?.color,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        Icon(Icons.calendar_today_rounded, size: 14, color: Colors.grey[400]),
+                        Icon(
+                          Icons.calendar_today_rounded, 
+                          size: 14, 
+                          color: theme.brightness == Brightness.dark ? AppTheme.darkTextSecondary.withOpacity(0.5) : Colors.grey[400]
+                        ),
                         const SizedBox(width: 8),
                         Text(
                           '${DateFormat('MMM dd').format(booking.checkIn)} - ${DateFormat('MMM dd, yyyy').format(booking.checkOut)}',
-                          style: TextStyle(color: Colors.grey[600], fontSize: 13),
+                          style: TextStyle(
+                            color: theme.brightness == Brightness.dark ? AppTheme.darkTextSecondary : Colors.grey[600], 
+                            fontSize: 13
+                          ),
                         ),
                       ],
                     ),
@@ -86,7 +99,11 @@ class BookingCard extends StatelessWidget {
                       children: [
                         Text(
                           '${booking.nights} Nights Stay',
-                          style: TextStyle(color: Colors.grey[500], fontSize: 12, fontWeight: FontWeight.w500),
+                          style: TextStyle(
+                            color: theme.brightness == Brightness.dark ? AppTheme.darkTextSecondary.withOpacity(0.7) : Colors.grey[500], 
+                            fontSize: 12, 
+                            fontWeight: FontWeight.w500
+                          ),
                         ),
                         Text(
                           AppUtils.formatPrice(booking.totalPrice),

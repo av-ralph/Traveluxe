@@ -1,0 +1,82 @@
+{
+  "appName": "TRAVELUXE",
+  "@appName": {
+    "description": "The name of the application"
+  },
+  "appTagline": "Elegant Stays, Effortless Booking",
+  "@appTagline": {
+    "description": "The tagline of the application"
+  },
+  "settings": "Settings",
+  "@settings": {
+    "description": "Title for the settings screen"
+  },
+  "preferences": "Preferences",
+  "@preferences": {
+    "description": "Section header for user preferences"
+  },
+  "pushNotifications": "Push Notifications",
+  "@pushNotifications": {
+    "description": "Label for push notifications toggle"
+  },
+  "pushNotificationsSubtitle": "Receive alerts about your bookings",
+  "@pushNotificationsSubtitle": {
+    "description": "Subtitle explaining push notifications"
+  },
+  "darkMode": "Dark Mode",
+  "@darkMode": {
+    "description": "Label for dark mode toggle"
+  },
+  "darkModeSubtitle": "Reduce eye strain in low light",
+  "@darkModeSubtitle": {
+    "description": "Subtitle explaining dark mode"
+  },
+  "appInfo": "App Info",
+  "@appInfo": {
+    "description": "Section header for app information"
+  },
+  "language": "Language",
+  "@language": {
+    "description": "Label for language selection"
+  },
+  "privacyPolicy": "Privacy Policy",
+  "@privacyPolicy": {
+    "description": "Label for privacy policy link"
+  },
+  "termsOfService": "Terms of Service",
+  "@termsOfService": {
+    "description": "Label for terms of service link"
+  },
+  "selectLanguage": "Select Language",
+  "@selectLanguage": {
+    "description": "Title for language selection dialog"
+  },
+  "english": "English",
+  "@english": {
+    "description": "English language option"
+  },
+  "spanish": "Spanish",
+  "@spanish": {
+    "description": "Spanish language option"
+  },
+  "tagalog": "Tagalog",
+  "@tagalog": {
+    "description": "Tagalog language option"
+  },
+  "home": "Home",
+  "@home": {
+    "description": "Home navigation label"
+  },
+  "explore": "Explore",
+  "@explore": {
+    "description": "Explore navigation label"
+  },
+  "favorites": "Favorites",
+  "@favorites": {
+    "description": "Favorites navigation label"
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "Profile navigation label"
+  }
+}

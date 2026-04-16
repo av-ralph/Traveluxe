@@ -1,0 +1,82 @@
+{
+  "appName": "TRAVELUXE",
+  "@appName": {
+    "description": "The name of the application"
+  },
+  "appTagline": "Mga Elegante na Tirahan, Walang Putol na Pag-book",
+  "@appTagline": {
+    "description": "The tagline of the application"
+  },
+  "settings": "Mga Setting",
+  "@settings": {
+    "description": "Title for the settings screen"
+  },
+  "preferences": "Mga Kagustuhan",
+  "@preferences": {
+    "description": "Section header for user preferences"
+  },
+  "pushNotifications": "Mga Push Notification",
+  "@pushNotifications": {
+    "description": "Label for push notifications toggle"
+  },
+  "pushNotificationsSubtitle": "Tumanggap ng mga alerto tungkol sa iyong mga booking",
+  "@pushNotificationsSubtitle": {
+    "description": "Subtitle explaining push notifications"
+  },
+  "darkMode": "Dark Mode",
+  "@darkMode": {
+    "description": "Label for dark mode toggle"
+  },
+  "darkModeSubtitle": "Bawasan ang pagod sa mata sa mababang liwanag",
+  "@darkModeSubtitle": {
+    "description": "Subtitle explaining dark mode"
+  },
+  "appInfo": "Impormasyon ng App",
+  "@appInfo": {
+    "description": "Section header for app information"
+  },
+  "language": "Wika",
+  "@language": {
+    "description": "Label for language selection"
+  },
+  "privacyPolicy": "Patakaran sa Privacy",
+  "@privacyPolicy": {
+    "description": "Label for privacy policy link"
+  },
+  "termsOfService": "Mga Tuntunin ng Serbisyo",
+  "@termsOfService": {
+    "description": "Label for terms of service link"
+  },
+  "selectLanguage": "Pumili ng Wika",
+  "@selectLanguage": {
+    "description": "Title for language selection dialog"
+  },
+  "english": "Ingles",
+  "@english": {
+    "description": "English language option"
+  },
+  "spanish": "Espanyol",
+  "@spanish": {
+    "description": "Spanish language option"
+  },
+  "tagalog": "Tagalog",
+  "@tagalog": {
+    "description": "Tagalog language option"
+  },
+  "home": "Bahay",
+  "@home": {
+    "description": "Home navigation label"
+  },
+  "explore": "Galugarin",
+  "@explore": {
+    "description": "Explore navigation label"
+  },
+  "favorites": "Mga Paborito",
+  "@favorites": {
+    "description": "Favorites navigation label"
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "Profile navigation label"
+  }
+}

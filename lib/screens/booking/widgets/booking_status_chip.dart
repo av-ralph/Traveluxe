@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:hotel_booking/theme/app_theme.dart';
 
 class BookingStatusChip extends StatelessWidget {
   final String status;
@@ -8,26 +7,45 @@ class BookingStatusChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     Color color;
+    String label;
+
     switch (status.toLowerCase()) {
+      case 'pending':
+      case 'upcoming':
+        color = Colors.blue;
+        label = 'UPCOMING';
+        break;
       case 'confirmed':
+      case 'ongoing':
+        color = Colors.orange;
+        label = 'ONGOING';
+        break;
+      case 'completed':
+      case 'paid':
         color = Colors.green;
+        label = 'COMPLETED';
         break;
       case 'cancelled':
-        color = Colors.redAccent;
+      case 'failed':
+        color = Colors.red;
+        label = 'CANCELLED';
         break;
       default:
-        color = AppTheme.accentColor;
+        color = theme.brightness == Brightness.dark ? Colors.white54 : Colors.grey;
+        label = status.toUpperCase();
     }
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.1),
-        borderRadius: BorderRadius.circular(8),
+        color: color.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: color.withOpacity(0.2)),
       ),
       child: Text(
-        status.toUpperCase(),
+        label,
         style: TextStyle(
           color: color,
           fontSize: 10,
